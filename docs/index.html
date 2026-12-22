@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Lakes that look like things</title>
+<meta name="claude:search" content="A browsable gallery of real lakes whose shape resembles one of 345 Quick, Draw! classes, such as duck, cat or guitar. Pick a class to see its ten best lakes as white silhouettes on blue, with size, rotation and Google Maps satellite links. Also known as a lake shape finder or lake lookalikes.">
+<meta property="og:title" content="Lakes that look like things">
+<meta property="og:description" content="The ten real lakes that look most like a duck, a cat, a guitar and 342 other things.">
+<meta name="viewport" content="width=device-width">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f57d0;--deep:#0a43a6;--ink:#fff;--soft:#d5e4ff;--lake:#fff;--hot:#ffd92e;--on:#10244d}
+:root[data-theme=dark]{--bg:#0b2a66;--deep:#071d49;--soft:#b9cdf5;--lake:#eaf1ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b2a66;--deep:#071d49;--soft:#b9cdf5;--lake:#eaf1ff}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Overpass,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(16px,calc((100vw - 1240px)/2))}
+h1,h2{margin:0;line-height:1.08;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:clamp(24px,3vw,32px)}
+a{color:var(--hot);text-underline-offset:3px}p{margin:0}
+button,input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--deep);border:0;border-radius:6px;min-height:44px;padding:4px 14px}
+button{cursor:pointer;font-weight:600}input::placeholder{color:var(--soft)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#pick{flex:1 1 220px;max-width:380px;background:var(--hot);color:var(--on);font-weight:800}#pick option{background:#fff;color:#10244d}
+svg{display:block;width:100%;aspect-ratio:1}
+.l{fill:var(--lake);fill-rule:evenodd}
+.top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,4vw,56px);align-items:center;margin-top:20px}
+#hero svg{max-height:62vh}
+.top h2{margin-bottom:8px}.s{color:var(--soft)}
+#q{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:8px}
+#q path{fill:none;stroke:var(--hot);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+#rest{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:32px 24px;margin-top:20px}
+@media(min-width:1000px){#rest{grid-template-columns:repeat(5,minmax(0,1fr))}}
+#rest b{display:block;margin-top:10px;line-height:1.25}#rest .s{font-size:15px}
+.deep{background:var(--deep)}.deep input,.deep select{background:var(--bg)}
+#all{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:20px}
+#all a{color:var(--ink);text-decoration:none;font-size:15px;line-height:1.2;text-align:center;padding:12px 8px;border-radius:6px;content-visibility:auto;contain-intrinsic-size:104px 130px}
+#all a:hover,#all a[aria-current]{background:var(--bg)}#all a[aria-current]{color:var(--hot)}#all svg{margin-bottom:8px}
+.how{max-width:68ch;display:grid;gap:12px}
+@media(max-width:640px){.top{grid-template-columns:minmax(0,1fr)}#hero svg{max-height:none}#rest{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}}
+</style></head><body>
+<main>
+<section class="band">
+<h1>Lakes that look like things</h1>
+<div class="bar"><select id="pick" aria-label="Choose what the lake should look like"></select>
+<button id="prev" aria-label="Previous class">Previous</button><button id="next" aria-label="Next class">Next</button><button id="any">Surprise me</button></div>
+<div class="top"><div id="hero"></div><div><h2 id="name"></h2><div id="info"></div>
+<p class="s" style="margin-top:24px">How people drew it</p><div id="q"></div></div></div>
+</section>
+<section class="band"><h2 id="resth"></h2><div id="rest"></div></section>
+<section class="band deep"><h2>All 345 shapes</h2>
+<div class="bar"><input id="find" type="search" placeholder="Filter, e.g. bird" aria-label="Filter shapes"><select id="sort" aria-label="Sort shapes"><option value="p">Strongest match first</option><option value="k">A to Z</option></select></div>
+<div id="all"></div><p id="none" class="s" hidden>No shape has that name.</p></section>
+<section class="band how"><h2>How the lakes were picked</h2>
+<p>HydroLAKES maps 1.43 million lakes. About 933,000 were left out because their mapped outline is too coarse or blocky to judge, which leaves 494,469.</p>
+<p>A small neural network learned 345 shapes from 3.4 million Quick, Draw! doodles, each filled in as a solid silhouette because an outer shape is all a lake has. It then compared every lake with every shape at 16 rotations. Lakes are turned, never mirrored.</p>
+<p>The best 200 per shape were tested again under small random distortions. The final order also counts a second opinion from CLIP, a general image model, so the match figures do not always fall in rank order.</p>
+<p>Match is the network's average confidence in those distortion tests. It compares one shape with the other 344, so it is not a measure of how close the likeness is. Plain shapes such as square and circle score low because many classes share them.</p>
+<p class="s">Lake outlines: <a href="https://www.hydrosheds.org/products/hydrolakes">HydroLAKES</a> v1.0 (Messager et al., 2016), CC BY 4.0, rotated and simplified here. Doodles: <a href="https://github.com/googlecreativelab/quickdraw-dataset">Quick, Draw! dataset</a> by Google, CC BY 4.0.</p></section>
+</main>
+<script src="data.js"></script>
+<script>{
+const D=window.LAKES,$=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const id=k=>k.normalize('NFKD').replace(/[^A-Za-z0-9]+/g,'-').toLowerCase();
+const pic=(l,t)=>`<svg viewBox="-310 -310 620 620" ${t?`role="img" aria-label="${E(t)}"`:'aria-hidden="true"'}><path class="l" d="${E(l.d)}"/></svg>`;
+const url=l=>`https://www.google.com/maps/@${l.y},${l.x},${Math.max(600,Math.round(l.w*2))}m/data=!3m1!1e3`;
+const title=l=>l.n||'Unnamed lake';
+const area=l=>l.a.toLocaleString('en',{maximumFractionDigits:l.a<10?1:0,minimumFractionDigits:l.a<10?1:0})+' km²';
+const turn=l=>{const r=l.r>180?l.r-360:l.r;return Math.abs(r)<3?'Shown north up':`Shown turned ${Math.abs(r)}° ${r>0?'clockwise':'anticlockwise'}`};
+const facts=l=>`<p class="s">${E(l.c)}, ${area(l)}</p><p class="s">${turn(l)}</p><p class="s">Match ${Math.round(l.p*100)}%</p><a href="${url(l)}" target="_blank" rel="noopener">Google Maps</a>`;
+let cur;
+function show(k){
+ const i=Math.max(0,D.findIndex(d=>id(d.k)===k)),d=D[i],[a,...b]=d.l;cur=i;
+ $('pick').value=id(d.k);$('hero').innerHTML=pic(a,`Outline of ${title(a)}, ${a.c}`);
+ $('name').textContent=title(a);$('info').innerHTML=facts(a);
+ $('q').innerHTML=d.q.map(p=>`<svg viewBox="-8 -8 272 272" aria-hidden="true"><path d="${E(p)}"/></svg>`).join('');
+ $('resth').textContent=`More lakes for “${d.k}”`;
+ $('rest').innerHTML=b.map((l,j)=>`<div>${pic(l,`Outline of ${title(l)}, ${l.c}`)}<b>${j+2}. ${E(title(l))}</b>${facts(l)}</div>`).join('');
+ document.querySelectorAll('#all a').forEach(e=>e.hash==='#'+id(d.k)?e.setAttribute('aria-current','true'):e.removeAttribute('aria-current'));
+}
+function list(){
+ const f=$('find').value.trim().toLowerCase(),v=D.filter(d=>d.k.toLowerCase().includes(f));
+ if($('sort').value==='p')v.sort((a,b)=>b.l[0].p-a.l[0].p);
+ $('all').innerHTML=v.map(d=>`<a href="#${id(d.k)}"${D[cur]===d?' aria-current="true"':''}>${pic(d.l[0])}${E(d.k)}</a>`).join('');
+ $('none').hidden=v.length>0;
+}
+const go=k=>{if(location.hash==='#'+k)show(k);else location.hash=k};
+$('pick').innerHTML=D.map(d=>`<option value="${id(d.k)}">${E(d.k)}</option>`).join('');
+$('pick').onchange=e=>go(e.target.value);
+$('prev').onclick=()=>go(id(D[(cur+D.length-1)%D.length].k));
+$('next').onclick=()=>go(id(D[(cur+1)%D.length].k));
+$('any').onclick=()=>go(id(D[Math.floor(Math.random()*D.length)].k));
+$('find').oninput=list;$('sort').onchange=list;
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+$('all').addEventListener('click',e=>{if(e.target.closest('a'))scrollTo(0,0)});
+show(location.hash.slice(1)||'duck');list();
+addEventListener('claude:export',e=>e.detail.setRows('#all',D.flatMap(d=>d.l.map((l,i)=>({Shape:d.k,Rank:i+1,Lake:title(l),Country:l.c,Area:area(l),Match:Math.round(l.p*100)+'%',Map:url(l)})))));
+}</script></body></html>

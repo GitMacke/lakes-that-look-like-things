@@ -1,0 +1,18 @@
+[project]
+name = "lake-finder"
+version = "0.1.0"
+description = "Find the real lakes that look most like each of the 345 Quick, Draw! classes"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.5.5",
+    "open-clip-torch>=4.3.0",
+    "opencv-python-headless>=5.1.0.95",
+    "pandas>=3.1.2",
+    "pyarrow>=27.0.0",
+    "pyogrio>=0.13.0",
+    "requests>=2.34.2",
+    "shapely>=2.2.0",
+    "timm>=1.0.32",
+    "torch>=2.16.0",
+    "torchvision>=0.29.2",
+]
