@@ -4,7 +4,7 @@ Which real lake looks most like a duck? Or a cat, a guitar, a dragon? This proje
 
 ![The top duck lakes](docs/preview.png)
 
-To browse the results, open `docs/index.html` in a browser. No server or build step is needed.
+**[Browse all 345 shapes](https://gitmacke.github.io/lakes-that-look-like-things/)**, or open `docs/index.html` locally. No server or build step is needed.
 
 Inspired by [this video](https://www.youtube.com/watch?v=YMRlpJbKiKU) about searching the world's lakes for the most duck-like one.
 
